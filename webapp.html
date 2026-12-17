@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ski Trick & Line Generator | AI Web App</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #102a43 0%, #243b53 50%, #334e68 100%);
+            color: #f0f4f8;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .top-nav {
+            width: 100%;
+            max-width: 720px;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .top-nav a {
+            color: #82caff;
+            text-decoration: none;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 8px 14px;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+
+        .top-nav a:hover {
+            background: rgba(255, 255, 255, 0.18);
+            color: #ffffff;
+        }
+
+        .app-card {
+            background: #ffffff;
+            color: #1d2d35;
+            width: 100%;
+            max-width: 720px;
+            border-radius: 14px;
+            padding: 32px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 2px solid #d9e2ec;
+            padding-bottom: 18px;
+            margin-bottom: 24px;
+        }
+
+        header h1 {
+            color: #102a43;
+            font-size: 2rem;
+            margin-bottom: 6px;
+        }
+
+        header p {
+            color: #486581;
+            font-size: 0.98rem;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        select, input[type="text"] {
+            padding: 10px 14px;
+            border: 2px solid #bcccdc;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            color: #102a43;
+            background: #f8fafc;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.1s, background 0.2s;
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+
+        .btn-primary {
+            background-color: #d9534f;
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background-color: #c9302c;
+        }
+
+        .btn-secondary {
+            background-color: #102a43;
+            color: #ffffff;
+        }
+
+        .btn-secondary:hover {
+            background-color: #243b53;
+        }
+
+        .result-box {
+            background: #f0f4f8;
+            border-left: 5px solid #d9534f;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .result-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #627d98;
+            margin-bottom: 8px;
+        }
+
+        #combo-display {
+            font-size: 1.45rem;
+            font-weight: bold;
+            color: #102a43;
+            min-height: 2rem;
+        }
+
+        .custom-add {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .custom-add input {
+            flex: 1;
+        }
+
+        .session-log h2 {
+            font-size: 1.2rem;
+            color: #102a43;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .badge {
+            background: #102a43;
+            color: #ffffff;
+            font-size: 0.8rem;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        #trick-list {
+            list-style: none;
+            max-height: 220px;
+            overflow-y: auto;
+            border: 1px solid #d9e2ec;
+            border-radius: 8px;
+            padding: 10px;
+            background: #fafcfe;
+        }
+
+        #trick-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 10px;
+            border-bottom: 1px solid #e6edf3;
+            font-size: 0.95rem;
+        }
+
+        #trick-list li:last-child {
+            border-bottom: none;
+        }
+
+        #trick-list li.landed span {
+            text-decoration: line-through;
+            color: #627d98;
+        }
+
+        .empty-msg {
+            color: #829ab1;
+            text-align: center;
+            font-style: italic;
+            padding: 12px;
+        }
+
+        .btn-small {
+            padding: 5px 10px;
+            font-size: 0.8rem;
+            border-radius: 6px;
+        }
+
+        .btn-landed {
+            background-color: #27ab83;
+            color: #ffffff;
+        }
+
+        .btn-landed:hover {
+            background-color: #199473;
+        }
+
+        .btn-clear {
+            background: transparent;
+            color: #d9534f;
+            font-size: 0.85rem;
+            padding: 4px 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="top-nav">
+        <a href="scratch.html">← Back to Scratch Page</a>
+        <a href="index.html">Professional Résumé →</a>
+    </nav>
+
+    <div class="app-card">
+        <header>
+            <h1>Ski Trick & Line Generator</h1>
+            <p>Dial in your next park lap or butter combo, then check off tricks as you stomp them.</p>
+        </header>
+
+        <div class="controls">
+            <select id="difficulty" aria-label="Select difficulty level">
+                <option value="beginner">Beginner (Flat & Small Hits)</option>
+                <option value="intermediate" selected>Intermediate (Spins & Butters)</option>
+                <option value="advanced">Advanced (Big Air & Tech)</option>
+            </select>
+
+            <select id="lineLength" aria-label="Select number of tricks in combo">
+                <option value="1">1 Trick</option>
+                <option value="2" selected>2-Trick Combo</option>
+                <option value="3">3-Trick Line</option>
+            </select>
+
+            <button class="btn-primary" onclick="generateLine()">Generate Line</button>
+        </div>
+
+        <div class="result-box">
+            <div class="result-label">Your Next Run</div>
+            <div id="combo-display">Click "Generate Line" to start!</div>
+        </div>
+
+        <div class="custom-add">
+            <input type="text" id="customTrickInput" placeholder="Add your own trick (e.g., 360 Toe Butter)">
+            <button class="btn-secondary" onclick="addCustomTrick()">+ Add Trick</button>
+        </div>
+
+        <div class="session-log">
+            <h2>
+                Session Tracker
+                <span>
+                    <span class="badge" id="score-badge">0 / 0 Landed</span>
+                    <button class="btn-clear" onclick="clearTracker()">Clear</button>
+                </span>
+            </h2>
+            <ul id="trick-list">
+                <li class="empty-msg">Generated lines will appear here so you can check them off.</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        const trickPool = {
+            beginner: [
+                "Ollie off a roller",
+                "Nollie on a flat",
+                "Straight air with safety grab",
+                "180 hop turn on groomers",
+                "50-50 ride-on box",
+                "Switch ski down a mellow section",
+                "Tail press on flat snow"
+            ],
+            intermediate: [
+                "360 toe butter",
+                "360 off a jump",
+                "Switch 180",
+                "Tail butter 180 out",
+                "Indy grab straight air",
+                "Boardslide on a wide box",
+                "Nose press 180 out",
+                "Shifty 360 prep"
+            ],
+            advanced: [
+                "Switch 360 off a jump",
+                "540 Japan grab",
+                "270 on / 270 out box",
+                "Cork 720",
+                "Double nose butter 360",
+                "Backflip (with clean stomp)",
+                "Switch tail butter 360"
+            ]
+        };
+
+        let sessionItems = [];
+
+        function generateLine() {
+            const level = document.getElementById("difficulty").value;
+            const count = parseInt(document.getElementById("lineLength").value, 10);
+            const pool = [...trickPool[level]];
+            const chosen = [];
+
+            for (let i = 0; i < count && pool.length > 0; i++) {
+                const randIndex = Math.floor(Math.random() * pool.length);
+                chosen.push(pool.splice(randIndex, 1)[0]);
+            }
+
+            const comboText = chosen.join(" → ");
+            document.getElementById("combo-display").textContent = comboText;
+
+            sessionItems.unshift({ text: comboText, landed: false });
+            renderTracker();
+        }
+
+        function addCustomTrick() {
+            const input = document.getElementById("customTrickInput");
+            const trick = input.value.trim();
+            if (!trick) return;
+
+            const level = document.getElementById("difficulty").value;
+            trickPool[level].push(trick);
+            document.getElementById("combo-display").textContent = `Added "${trick}" to ${level} pool!`;
+            input.value = "";
+        }
+
+        function toggleLanded(index) {
+            sessionItems[index].landed = !sessionItems[index].landed;
+            renderTracker();
+        }
+
+        function clearTracker() {
+            sessionItems = [];
+            document.getElementById("combo-display").textContent = 'Click "Generate Line" to start!';
+            renderTracker();
+        }
+
+        function renderTracker() {
+            const list = document.getElementById("trick-list");
+            const badge = document.getElementById("score-badge");
+
+            if (sessionItems.length === 0) {
+                list.innerHTML = '<li class="empty-msg">Generated lines will appear here so you can check them off.</li>';
+                badge.textContent = "0 / 0 Landed";
+                return;
+            }
+
+            const landedCount = sessionItems.filter(item => item.landed).length;
+            badge.textContent = `${landedCount} / ${sessionItems.length} Landed`;
+
+            list.innerHTML = sessionItems.map((item, idx) => `
+                <li class="${item.landed ? 'landed' : ''}">
+                    <span>${item.text}</span>
+                    <button class="btn-small btn-landed" onclick="toggleLanded(${idx})">
+                        ${item.landed ? 'Undo' : 'Stomped!'}
+                    </button>
+                </li>
+            `).join("");
+        }
+    </script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ski Trick & Line Generator | AI Web App</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #102a43 0%, #243b53 50%, #334e68 100%);
+            color: #f0f4f8;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .top-nav {
+            width: 100%;
+            max-width: 720px;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .top-nav a {
+            color: #82caff;
+            text-decoration: none;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 8px 14px;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+
+        .top-nav a:hover {
+            background: rgba(255, 255, 255, 0.18);
+            color: #ffffff;
+        }
+
+        .app-card {
+            background: #ffffff;
+            color: #1d2d35;
+            width: 100%;
+            max-width: 720px;
+            border-radius: 14px;
+            padding: 32px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 2px solid #d9e2ec;
+            padding-bottom: 18px;
+            margin-bottom: 24px;
+        }
+
+        header h1 {
+            color: #102a43;
+            font-size: 2rem;
+            margin-bottom: 6px;
+        }
+
+        header p {
+            color: #486581;
+            font-size: 0.98rem;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        select, input[type="text"] {
+            padding: 10px 14px;
+            border: 2px solid #bcccdc;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            color: #102a43;
+            background: #f8fafc;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.1s, background 0.2s;
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+
+        .btn-primary {
+            background-color: #d9534f;
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background-color: #c9302c;
+        }
+
+        .btn-secondary {
+            background-color: #102a43;
+            color: #ffffff;
+        }
+
+        .btn-secondary:hover {
+            background-color: #243b53;
+        }
+
+        .result-box {
+            background: #f0f4f8;
+            border-left: 5px solid #d9534f;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .result-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #627d98;
+            margin-bottom: 8px;
+        }
+
+        #combo-display {
+            font-size: 1.45rem;
+            font-weight: bold;
+            color: #102a43;
+            min-height: 2rem;
+        }
+
+        .custom-add {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .custom-add input {
+            flex: 1;
+        }
+
+        .session-log h2 {
+            font-size: 1.2rem;
+            color: #102a43;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .badge {
+            background: #102a43;
+            color: #ffffff;
+            font-size: 0.8rem;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        #trick-list {
+            list-style: none;
+            max-height: 220px;
+            overflow-y: auto;
+            border: 1px solid #d9e2ec;
+            border-radius: 8px;
+            padding: 10px;
+            background: #fafcfe;
+        }
+
+        #trick-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 10px;
+            border-bottom: 1px solid #e6edf3;
+            font-size: 0.95rem;
+        }
+
+        #trick-list li:last-child {
+            border-bottom: none;
+        }
+
+        #trick-list li.landed span {
+            text-decoration: line-through;
+            color: #627d98;
+        }
+
+        .empty-msg {
+            color: #829ab1;
+            text-align: center;
+            font-style: italic;
+            padding: 12px;
+        }
+
+        .btn-small {
+            padding: 5px 10px;
+            font-size: 0.8rem;
+            border-radius: 6px;
+        }
+
+        .btn-landed {
+            background-color: #27ab83;
+            color: #ffffff;
+        }
+
+        .btn-landed:hover {
+            background-color: #199473;
+        }
+
+        .btn-clear {
+            background: transparent;
+            color: #d9534f;
+            font-size: 0.85rem;
+            padding: 4px 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="top-nav">
+        <a href="scratch.html">← Back to Scratch Page</a>
+        <a href="index.html">Professional Résumé →</a>
+    </nav>
+
+    <div class="app-card">
+        <header>
+            <h1>Ski Trick & Line Generator</h1>
+            <p>Dial in your next park lap or butter combo, then check off tricks as you stomp them.</p>
+        </header>
+
+        <div class="controls">
+            <select id="difficulty" aria-label="Select difficulty level">
+                <option value="beginner">Beginner (Flat & Small Hits)</option>
+                <option value="intermediate" selected>Intermediate (Spins & Butters)</option>
+                <option value="advanced">Advanced (Big Air & Tech)</option>
+            </select>
+
+            <select id="lineLength" aria-label="Select number of tricks in combo">
+                <option value="1">1 Trick</option>
+                <option value="2" selected>2-Trick Combo</option>
+                <option value="3">3-Trick Line</option>
+            </select>
+
+            <button class="btn-primary" onclick="generateLine()">Generate Line</button>
+        </div>
+
+        <div class="result-box">
+            <div class="result-label">Your Next Run</div>
+            <div id="combo-display">Click "Generate Line" to start!</div>
+        </div>
+
+        <div class="custom-add">
+            <input type="text" id="customTrickInput" placeholder="Add your own trick (e.g., 360 Toe Butter)">
+            <button class="btn-secondary" onclick="addCustomTrick()">+ Add Trick</button>
+        </div>
+
+        <div class="session-log">
+            <h2>
+                Session Tracker
+                <span>
+                    <span class="badge" id="score-badge">0 / 0 Landed</span>
+                    <button class="btn-clear" onclick="clearTracker()">Clear</button>
+                </span>
+            </h2>
+            <ul id="trick-list">
+                <li class="empty-msg">Generated lines will appear here so you can check them off.</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        const trickPool = {
+            beginner: [
+                "Ollie off a roller",
+                "Nollie on a flat",
+                "Straight air with safety grab",
+                "180 hop turn on groomers",
+                "50-50 ride-on box",
+                "Switch ski down a mellow section",
+                "Tail press on flat snow"
+            ],
+            intermediate: [
+                "360 toe butter",
+                "360 off a jump",
+                "Switch 180",
+                "Tail butter 180 out",
+                "Indy grab straight air",
+                "Boardslide on a wide box",
+                "Nose press 180 out",
+                "Shifty 360 prep"
+            ],
+            advanced: [
+                "Switch 360 off a jump",
+                "540 Japan grab",
+                "270 on / 270 out box",
+                "Cork 720",
+                "Double nose butter 360",
+                "Backflip (with clean stomp)",
+                "Switch tail butter 360"
+            ]
+        };
+
+        let sessionItems = [];
+
+        function generateLine() {
+            const level = document.getElementById("difficulty").value;
+            const count = parseInt(document.getElementById("lineLength").value, 10);
+            const pool = [...trickPool[level]];
+            const chosen = [];
+
+            for (let i = 0; i < count && pool.length > 0; i++) {
+                const randIndex = Math.floor(Math.random() * pool.length);
+                chosen.push(pool.splice(randIndex, 1)[0]);
+            }
+
+            const comboText = chosen.join(" → ");
+            document.getElementById("combo-display").textContent = comboText;
+
+            sessionItems.unshift({ text: comboText, landed: false });
+            renderTracker();
+        }
+
+        function addCustomTrick() {
+            const input = document.getElementById("customTrickInput");
+            const trick = input.value.trim();
+            if (!trick) return;
+
+            const level = document.getElementById("difficulty").value;
+            trickPool[level].push(trick);
+            document.getElementById("combo-display").textContent = `Added "${trick}" to ${level} pool!`;
+            input.value = "";
+        }
+
+        function toggleLanded(index) {
+            sessionItems[index].landed = !sessionItems[index].landed;
+            renderTracker();
+        }
+
+        function clearTracker() {
+            sessionItems = [];
+            document.getElementById("combo-display").textContent = 'Click "Generate Line" to start!';
+            renderTracker();
+        }
+
+        function renderTracker() {
+            const list = document.getElementById("trick-list");
+            const badge = document.getElementById("score-badge");
+
+            if (sessionItems.length === 0) {
+                list.innerHTML = '<li class="empty-msg">Generated lines will appear here so you can check them off.</li>';
+                badge.textContent = "0 / 0 Landed";
+                return;
+            }
+
+            const landedCount = sessionItems.filter(item => item.landed).length;
+            badge.textContent = `${landedCount} / ${sessionItems.length} Landed`;
+
+            list.innerHTML = sessionItems.map((item, idx) => `
+                <li class="${item.landed ? 'landed' : ''}">
+                    <span>${item.text}</span>
+                    <button class="btn-small btn-landed" onclick="toggleLanded(${idx})">
+                        ${item.landed ? 'Undo' : 'Stomped!'}
+                    </button>
+                </li>
+            `).join("");
+        }
+    </script>
+
+</body>
+</html>

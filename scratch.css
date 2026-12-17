@@ -1,0 +1,91 @@
+/* 1. Custom Background & Default Font Family/Color */
+body {
+    background-color: #e8f1f5; /* Crisp winter light blue */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #1d2d35;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+/* 2. Div 1 Styling: Header Box */
+.header-box {
+    background-color: #102a43;
+    color: #ffffff;
+    text-align: center;
+    padding: 30px 20px;
+    border-bottom: 5px solid #d9534f; /* Bold red accent */
+}
+
+.header-box h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 2.5rem;
+    margin-bottom: 5px;
+}
+
+.top-nav a, .anchor-links a {
+    color: #82caff;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 0 8px;
+}
+
+.top-nav a:hover, .anchor-links a:hover {
+    text-decoration: underline;
+    color: #ffffff;
+}
+
+/* 3. Div 2 Styling: Centered Main Content Box */
+.content-box {
+    max-width: 850px;
+    margin: 30px auto;
+    background-color: #ffffff;
+    padding: 30px 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+    color: #102a43;
+    border-bottom: 2px solid #d9e2ec;
+    padding-bottom: 6px;
+    margin-top: 30px;
+}
+
+/* 4. Image & Video Styling */
+.feature-img {
+    width: 100%;
+    max-width: 650px;
+    height: auto;
+    display: block;
+    margin: 15px auto;
+    border-radius: 6px;
+    border: 3px solid #102a43;
+}
+
+.video-container {
+    text-align: center;
+    margin: 20px 0;
+}
+
+/* 5. Keeps the wide Tableau chart neatly inside the card */
+.tableau-container {
+    width: 100%;
+    overflow-x: auto;
+    margin: 20px 0;
+}
+
+/* 6. Div 3 Styling: Footer Box */
+.footer-box {
+    background-color: #102a43;
+    color: #bcccdc;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+.footer-box a {
+    color: #ffffff;
+    font-weight: bold;
+    text-decoration: none;
+}

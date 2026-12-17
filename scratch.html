@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>From-Scratch Page | Skiing & Mountain Guide</title>
+    <!-- Links to your custom from-scratch CSS file -->
+    <link rel="stylesheet" href="scratch.css">
+</head>
+<body>
+
+    <!-- DIV 1: Header & Navigation -->
+    <div id="top" class="header-box">
+        <nav class="top-nav">
+            <a href="index.html">← Back to Professional Résumé</a> | 
+            <a href="webapp.html">Check Out My AI Web App →</a>
+        </nav>
+        <h1>Utah Skiing & Gear Setup</h1>
+        <p>A guide to my favorite mountain runs, gear checklist, carving tips, and snow data.</p>
+        
+        <!-- On-Page Anchor Links -->
+        <div class="anchor-links">
+            <a href="#gear">Jump to Gear Checklist</a> | 
+            <a href="#video">Jump to Ski Video</a> | 
+            <a href="#tableau">Jump to Live Data</a>
+        </div>
+    </div>
+
+    <!-- DIV 2: Main Content Area -->
+    <div class="content-box">
+        
+        <h2 id="gear">1. Essential Ski Day Checklist</h2>
+        <!-- Nested List (Unordered list inside an ordered list) -->
+        <ol>
+            <li>Hardgoods & Hardware
+                <ul>
+                    <li>All-mountain skis (tuned and waxed)</li>
+                    <li>Ski boots & poles</li>
+                    <li>Anti-fog ski goggles</li>
+                </ul>
+            </li>
+            <li>Apparel & Layering
+                <ul>
+                    <li>Moisture-wicking base layer</li>
+                    <li>Insulated waterproof ski jacket</li>
+                    <li>Snow pants & merino wool socks</li>
+                </ul>
+            </li>
+            <li>Mountain Safety
+                <ul>
+                    <li>Helmet</li>
+                    <li>Sunscreen & lip balm</li>
+                </ul>
+            </li>
+        </ol>
+
+        <!-- Image (Not from a Bootstrap theme) -->
+        <h2>2. Mountain Views</h2>
+        <img src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?auto=format&fit=crop&w=800&q=80" alt="Skier carving down a snowy mountain slope" class="feature-img">
+
+        <!-- Embedded YouTube Short -->
+        <h2 id="video">3. Carving Technique Breakdown</h2>
+        <div class="video-container">
+            <iframe 
+                width="315" 
+                height="560" 
+                src="https://www.youtube.com/embed/Ar7TLVgDGmU" 
+                title="Why you aren't carving properly" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <!-- Live Interactive Tableau Visualization -->
+        <h2 id="tableau">4. Interactive Ski Season Data</h2>
+        <p>Explore the live Tableau visualization below:</p>
+        <div class="tableau-container">
+            <div class='tableauPlaceholder' id='viz1797466532529' style='position: relative'>
+                <noscript>
+                    <a href='#'>
+                        <img alt='Where is the Best Place to do a Ski Season for Various Skiing Abilities?(3) ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Sk&#47;SkiSlopeorSkiSlipWhereisthebestdestinationtodoaskiseasonforvariousskiingabilities_16909059534980&#47;WhereistheBestPlacetodoaSkiSeasonforVariousSkiingAbilities3&#47;1_rss.png' style='border: none' />
+                    </a>
+                </noscript>
+                <object class='tableauViz' style='display:none;'>
+                    <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' />
+                    <param name='embed_code_version' value='3' />
+                    <param name='site_root' value='' />
+                    <param name='name' value='SkiSlopeorSkiSlipWhereisthebestdestinationtodoaskiseasonforvariousskiingabilities_16909059534980&#47;WhereistheBestPlacetodoaSkiSeasonforVariousSkiingAbilities3' />
+                    <param name='tabs' value='no' />
+                    <param name='toolbar' value='yes' />
+                    <param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Sk&#47;SkiSlopeorSkiSlipWhereisthebestdestinationtodoaskiseasonforvariousskiingabilities_16909059534980&#47;WhereistheBestPlacetodoaSkiSeasonforVariousSkiingAbilities3&#47;1.png' />
+                    <param name='animate_transition' value='yes' />
+                    <param name='display_static_image' value='yes' />
+                    <param name='display_spinner' value='yes' />
+                    <param name='display_overlay' value='yes' />
+                    <param name='display_count' value='yes' />
+                    <param name='language' value='en-US' />
+                </object>
+            </div>
+            <script type='text/javascript'>
+                var divElement = document.getElementById('viz1797466532529');
+                var vizElement = divElement.getElementsByTagName('object')[0];
+                if (divElement.offsetWidth > 800) {
+                    vizElement.style.width = '1200px';
+                    vizElement.style.height = '3027px';
+                } else if (divElement.offsetWidth > 500) {
+                    vizElement.style.width = '1200px';
+                    vizElement.style.height = '3027px';
+                } else {
+                    vizElement.style.width = '100%';
+                    vizElement.style.height = '3127px';
+                }
+                var scriptElement = document.createElement('script');
+                scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+                vizElement.parentNode.insertBefore(scriptElement, vizElement);
+            </script>
+        </div>
+
+    </div>
+
+    <!-- DIV 3: Footer with Anchor Back to Top -->
+    <div class="footer-box">
+        <p><a href="#top">Back to Top ↑</a></p>
+        <p>&copy; 2026 | Built from scratch with HTML & CSS</p>
+    </div>
+
+</body>
+</html>
